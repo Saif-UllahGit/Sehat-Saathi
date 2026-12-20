@@ -1,4 +1,6 @@
 
+
+
 from __future__ import annotations
 
 import streamlit as st
@@ -252,8 +254,12 @@ def require_login(allowed_roles: list[str] | None = None):
     return user
 
 
-def render_urdu_block(text: str) -> None:
+def render_urdu_block(
+    text: str,
+    font_size: str = "1.15rem"
+) -> None:
     """Display Urdu text with right-to-left formatting."""
+
     safe_text = (
         str(text)
         .replace("&", "&amp;")
@@ -262,7 +268,11 @@ def render_urdu_block(text: str) -> None:
     )
 
     st.markdown(
-        f'<div class="urdu-text">{safe_text}</div>',
+        f"""
+        <div class="urdu-text" style="font-size: {font_size};">
+            {safe_text}
+        </div>
+        """,
         unsafe_allow_html=True,
     )
 
@@ -332,3 +342,4 @@ def render_disclaimer_footer() -> None:
         """,
         unsafe_allow_html=True,
     )
+
